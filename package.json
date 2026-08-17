@@ -1,0 +1,44 @@
+{
+  "name": "dsh-usage",
+  "version": "0.1.0",
+  "description": "DSH 插件：统计今日（或指定日期）token 用量与费用，按模型价格与峰谷计费（DeepSeek 峰谷定价）；Web 侧栏显示今日费用面板",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib"
+  ],
+  "keywords": [
+    "dsh",
+    "plugin",
+    "token",
+    "usage",
+    "cost",
+    "pricing"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-runtime"
+      ]
+    }
+  }
+}
