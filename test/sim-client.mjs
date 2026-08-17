@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 
-const reactMod = await import('/Users/t1plus/.npm/_npx/1e7f6d9597241db0/node_modules/react/index.js');
-const react = reactMod.default ?? reactMod;
+const require = createRequire(import.meta.url);
+const react = require('react');
 
 globalThis.window = {
   __ModuleLoader__: { load: (def) => { globalThis.__def = def; } },
 };
-const src = await readFile('/Users/t1plus/Documents/dsharnees/dsh-usage/lib/client.js', 'utf8');
+const src = await readFile(new URL('../lib/client.js', import.meta.url), 'utf8');
 new Function(src)();
 
 const { apply } = globalThis.__def.factory((id) => {
